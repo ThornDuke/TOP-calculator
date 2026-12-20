@@ -40,10 +40,10 @@ const numbersDisplay = document.querySelector('#numbers');
 let numberKeyBtns = document.querySelectorAll('.number');
 for (btn of numberKeyBtns) {
   btn.addEventListener('click', (e) => {
-    if (operator === '') {
+    if (operator === '' && operand.length < 9) {
       operand += e.target.innerText;
       numbersDisplay.innerText = operand;
-    } else {
+    } else if (operator !== '' && operated.length < 9) {
       operated += e.target.innerText;
       numbersDisplay.innerText = operated;
     }
@@ -60,22 +60,30 @@ clearBtn.addEventListener('click', () => {
 
 let plusBtn = document.querySelector('#key-plus');
 plusBtn.addEventListener('click', () => {
-  operator = 'add';
+  if (operand !== '') {
+    operator = 'add';
+  }
 });
 
 let minusBtn = document.querySelector('#key-minus');
 minusBtn.addEventListener('click', () => {
-  operator = 'subtract';
+  if (operand !== '') {
+    operator = 'subtract';
+  }
 });
 
 let divideBtn = document.querySelector('#key-fract');
 divideBtn.addEventListener('click', () => {
-  operator = 'divide';
+  if (operand !== '') {
+    operator = 'divide';
+  }
 });
 
 let timesBtn = document.querySelector('#key-times');
 timesBtn.addEventListener('click', () => {
-  operator = 'multiply';
+  if (operand !== '') {
+    operator = 'multiply';
+  }
 });
 
 let equalBtn = document.querySelector('#key-equal');

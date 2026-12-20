@@ -14,6 +14,7 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+  background-color: cadetblue;
 }
 
 #calculator {
@@ -22,6 +23,7 @@ body {
   border: 1px solid black;
   width: 200px;
   padding: 10px;
+  background-color: rgb(158, 160, 95);
 }
 
 #display,
@@ -29,6 +31,10 @@ body {
   border: 1px solid black;
   padding: 5px;
   margin: 10px;
+}
+
+#display {
+  background-color: rgb(200, 135, 198);
 }
 
 #numbers {
