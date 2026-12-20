@@ -191,3 +191,72 @@ function getResult() {
 
 let equalBtn = document.querySelector('#key-equal');
 equalBtn.addEventListener('click', getResult);
+
+document.addEventListener('keypress', (e) => {
+  function pressBtnById(id) {
+    document.querySelector(`#${id}`).click();
+  }
+
+  switch (e.key) {
+    case '1':
+      pressBtnById('key-1');
+      break;
+    case '2':
+      pressBtnById('key-2');
+      break;
+    case '3':
+      pressBtnById('key-3');
+      break;
+    case '4':
+      pressBtnById('key-4');
+      break;
+    case '5':
+      pressBtnById('key-5');
+      break;
+    case '6':
+      pressBtnById('key-6');
+      break;
+    case '7':
+      pressBtnById('key-7');
+      break;
+    case '8':
+      pressBtnById('key-8');
+      break;
+    case '9':
+      pressBtnById('key-9');
+      break;
+    case '0':
+      pressBtnById('key-0');
+      break;
+    case '+':
+      pressBtnById('key-plus');
+      break;
+    case '-':
+      pressBtnById('key-minus');
+      break;
+    case '*':
+      pressBtnById('key-times');
+      break;
+    case '/':
+      pressBtnById('key-fract');
+      break;
+
+    case '.':
+      pressBtnById('key-dot');
+      break;
+    case '=':
+    case 'Enter':
+      pressBtnById('key-equal');
+      break;
+    case 'c':
+    case 'C':
+      pressBtnById('key-canc');
+      break;
+    case 'b':
+    case 'B':
+      pressBtnById('key-bksp');
+      break;
+    default:
+      break;
+  }
+});
