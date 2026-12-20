@@ -50,6 +50,25 @@ for (btn of numberKeyBtns) {
   });
 }
 
+let bksBtn = document.querySelector('#key-bksp');
+bksBtn.addEventListener('click', () => {
+  if (operator === '' && operand.length > 0) {
+    operand = operand.slice(0, -1);
+    if (operand.length === 0) {
+      numbersDisplay.innerText = 0;
+    } else {
+      numbersDisplay.innerText = operand;
+    }
+  } else if (operator !== '' && operated.length > 0) {
+    operated = operated.slice(0, -1);
+    if (operated.length === 0) {
+      numbersDisplay.innerText = 0;
+    } else {
+      numbersDisplay.innerText = operated;
+    }
+  }
+});
+
 let dotBtn = document.querySelector('#key-dot');
 dotBtn.addEventListener('click', (e) => {
   if (operator === '') {
