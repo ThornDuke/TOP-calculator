@@ -240,7 +240,6 @@ document.addEventListener('keypress', (e) => {
     case '/':
       pressBtnById('key-fract');
       break;
-
     case '.':
       pressBtnById('key-dot');
       break;
