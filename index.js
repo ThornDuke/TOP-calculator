@@ -50,45 +50,91 @@ for (btn of numberKeyBtns) {
   });
 }
 
+let dotBtn = document.querySelector('#key-dot');
+dotBtn.addEventListener('click', (e) => {
+  if (operator === '') {
+    if (operand.length < 9 && !operand.includes('.')) {
+      operand += '.';
+      numbersDisplay.innerText = operand;
+      e.target.disabled = true;
+    }
+  } else {
+    if (operated.length < 9 && !operated.includes('.')) {
+      operated += '.';
+      numbersDisplay.innerText = operated;
+      e.target.disabled = true;
+    }
+  }
+});
+
 let clearBtn = document.querySelector('#key-canc');
 clearBtn.addEventListener('click', () => {
   operand = '';
   operator = '';
   operated = '';
   numbersDisplay.innerText = '0';
+  dotBtn.disabled = false;
 });
 
 let plusBtn = document.querySelector('#key-plus');
 plusBtn.addEventListener('click', () => {
+  if (operand !== '' && operator !== '' && operated !== '') {
+    getResult();
+    operator = 'add';
+    return;
+  }
+
   if (operand !== '') {
     operator = 'add';
+    dotBtn.disabled = false;
   }
 });
 
 let minusBtn = document.querySelector('#key-minus');
 minusBtn.addEventListener('click', () => {
+  if (operand !== '' && operator !== '' && operated !== '') {
+    getResult();
+    operator = 'subtract';
+    return;
+  }
+
   if (operand !== '') {
     operator = 'subtract';
+    dotBtn.disabled = false;
   }
 });
 
 let divideBtn = document.querySelector('#key-fract');
 divideBtn.addEventListener('click', () => {
+  if (operand !== '' && operator !== '' && operated !== '') {
+    getResult();
+    operator = 'divide';
+    return;
+  }
+
   if (operand !== '') {
     operator = 'divide';
+    dotBtn.disabled = false;
   }
 });
 
 let timesBtn = document.querySelector('#key-times');
 timesBtn.addEventListener('click', () => {
+  if (operand !== '' && operator !== '' && operated !== '') {
+    getResult();
+    operator = 'multiply';
+    return;
+  }
+
   if (operand !== '') {
     operator = 'multiply';
+    dotBtn.disabled = false;
   }
 });
 
-let equalBtn = document.querySelector('#key-equal');
-equalBtn.addEventListener('click', () => {
+function getResult() {
   if (operator === '' || operand === '' || operated === '') {
+    numbersDisplay.innerText = 'ERROR';
     return;
   }
 
@@ -98,37 +144,31 @@ equalBtn.addEventListener('click', () => {
   if (str.length <= 10) {
     resultStr = str;
     numbersDisplay.innerText = resultStr;
+    dotBtn.disabled = false;
+    operand = resultStr;
+    operator = '';
+    operated = '';
     return;
   }
   if (str.includes('.')) {
     resultStr = Number(result.toPrecision(9)).toString().slice(0, 10);
     numbersDisplay.innerText = resultStr;
+    dotBtn.disabled = false;
+    operand = resultStr;
+    operator = '';
+    operated = '';
     return;
   }
   if (str.length > 10) {
     resultStr = result.toExponential(4);
     numbersDisplay.innerText = resultStr;
+    dotBtn.disabled = false;
+    operand = '';
+    operator = '';
+    operated = '';
     return;
   }
-});
+}
 
-/*
-<button class="key" id="key-dot">,</button>
-
-XX <button class="key" id="key-equal">=</button>
-XX <button class="key" id="key-plus">+</button>
-XX <button class="key" id="key-minus">-</button>
-XX <button class="key" id="key-fract">/</button>
-XX <button class="key" id="key-times">x</button>
-XX <button class="key" id="key-canc">C</button>
-XX <button class="key" id="key-7">7</button>
-XX <button class="key" id="key-8">8</button>
-XX <button class="key" id="key-9">9</button>
-XX <button class="key" id="key-4">4</button>
-XX <button class="key" id="key-5">5</button>
-XX <button class="key" id="key-6">6</button>
-XX <button class="key" id="key-1">1</button>
-XX <button class="key" id="key-2">2</button>
-XX <button class="key" id="key-3">3</button>
-XX <button class="key" id="key-0">0</button>
-*/
+let equalBtn = document.querySelector('#key-equal');
+equalBtn.addEventListener('click', getResult);
